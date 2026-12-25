@@ -1,0 +1,171 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = 'take five! — студия веб- и мобильной разработки.',
+  image = '/og.svg',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'take five!' ? title : `${title} — take five!`;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fff9f8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (() => {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+
+    <div class="top wrap">
+      <a class="brand" href="/" aria-label="take five! — на главную">
+        <img class="brand-logo brand-logo-light" src="/logo.svg" alt="take five!" width="210" height="37" />
+        <img class="brand-logo brand-logo-dark" src="/logo-dark.svg" alt="take five!" width="210" height="37" />
+      </a>
+      <div class="top-nav">
+        <a class="top-link" href="/work/">Работы</a>
+        <a class="top-link" href="/#contact">Связаться</a>
+        <ThemeToggle />
+      </div>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer wrap">
+      <div class="footer-line rule-top"></div>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <p class="footer-name">take five!</p>
+          <p class="small muted">веб и мобильная разработка</p>
+        </div>
+        <div class="footer-right">
+          <a class="underline-link small" href="mailto:hello@takefive.dev">hello@takefive.dev</a>
+          <a class="underline-link small" href="https://t.me/takefive" target="_blank" rel="noopener noreferrer">telegram</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top {
+    padding-top: 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: clamp(160px, 18vw, 240px);
+    height: auto;
+  }
+  .brand-logo-dark { display: none; }
+  :global([data-theme="dark"]) .brand-logo-light { display: none; }
+  :global([data-theme="dark"]) .brand-logo-dark { display: block; }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-top: 6px;
+  }
+  .top-link {
+    font-size: 15px;
+    color: var(--fg-muted);
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .top-link:hover {
+      color: var(--fg);
+    }
+  }
+
+  .footer {
+    padding-bottom: 32px;
+  }
+  .footer-line {
+    margin-bottom: 22px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer-name {
+    font-size: 15px;
+  }
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 640px) {
+    .top {
+      padding-top: 22px;
+      gap: 16px;
+    }
+    .top-nav {
+      gap: 14px;
+      padding-top: 2px;
+    }
+    .top-link {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 420px) {
+    .top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .top-nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

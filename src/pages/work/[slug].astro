@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const others = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
+---
+<Base title={project.title} description={project.summary}>
+  <article class="case wrap">
+    <div class="case-head">
+      <a class="back small muted" href="/work/">Все работы</a>
+      <h1 class="title">{project.title}</h1>
+      <p class="summary">{project.summary}</p>
+    </div>
+
+    <div class="cover" style={`--accent: ${project.accent};`}>
+      <span class="cover-name serif">{project.title}</span>
+    </div>
+
+    <div class="body rule-top">
+      <aside class="meta">
+        <div class="meta-item">
+          <span class="small muted">Клиент</span>
+          <span>{project.client}</span>
+        </div>
+        <div class="meta-item">
+          <span class="small muted">Год</span>
+          <span>{project.year}</span>
+        </div>
+        <div class="meta-item">
+          <span class="small muted">Тип</span>
+          <span>{project.type}</span>
+        </div>
+        <div class="meta-item">
+          <span class="small muted">Что сделали</span>
+          <span>{project.services.join(', ')}</span>
+        </div>
+        <div class="meta-item">
+          <span class="small muted">Стек</span>
+          <span>{project.stack.join(', ')}</span>
+        </div>
+      </aside>
+
+      <div class="content">
+        <p class="lead">{project.description}</p>
+        <p class="result">{project.result}</p>
+      </div>
+    </div>
+
+    <nav class="more rule-top" aria-label="Другие проекты">
+      <div class="small muted more-label">Другие работы</div>
+      <div class="more-grid">
+        {others.map((p) => (
+          <a class="more-item" href={`/work/${p.slug}/`}>
+            <span class="more-title">{p.title}</span>
+            <span class="small muted">{p.type}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .case {
+    padding: 40px 0 80px;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 56px;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover { color: var(--fg); }
+  }
+  .title {
+    font-size: clamp(52px, 9vw, 144px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    margin-bottom: 28px;
+  }
+  .summary {
+    font-size: clamp(19px, 2.2vw, 28px);
+    line-height: 1.5;
+    color: var(--fg-muted);
+    max-width: 760px;
+    margin-bottom: 56px;
+  }
+  .cover {
+    min-height: min(56vw, 620px);
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 4vw, 48px);
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: clamp(56px, 8vh, 96px);
+  }
+  .cover-name {
+    font-size: clamp(60px, 11vw, 180px);
+    line-height: 0.85;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 64px;
+    padding-top: 44px;
+    padding-bottom: clamp(64px, 9vh, 120px);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 800px;
+  }
+  .lead {
+    font-size: clamp(22px, 2.8vw, 34px);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .result {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--fg-muted);
+  }
+  .more {
+    padding: 32px 0 0;
+  }
+  .more-label {
+    margin-bottom: 24px;
+  }
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .more-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .more-title {
+    font-size: clamp(26px, 3.2vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .more-item:hover .more-title { color: var(--red); }
+  }
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  @media (max-width: 640px) {
+    .case { padding: 24px 0 56px; }
+    .back { margin-bottom: 40px; }
+    .summary { margin-bottom: 40px; }
+    .cover { min-height: 72vw; }
+    .more-grid { grid-template-columns: 1fr; }
+  }
+</style>

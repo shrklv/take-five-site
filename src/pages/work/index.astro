@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Работы" description="Проекты take five!: сайты, сервисы и мобильные приложения.">
+  <section class="intro wrap">
+    <h1 class="statement">Работы</h1>
+    <p class="intro-lead">
+      Сайты, сервисы и приложения, которые мы сделали. Каждый проект — отдельная страница с задачей и решением.
+    </p>
+  </section>
+
+  <section class="list wrap rule-top">
+    {projects.map((project) => (
+      <a class="row" href={`/work/${project.slug}/`}>
+        <div class="row-main">
+          <span class="row-title">{project.title}</span>
+          <span class="row-summary muted">{project.summary}</span>
+        </div>
+        <div class="row-side">
+          <span class="small muted">{project.type}</span>
+          <span class="small muted">{project.year}</span>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <section class="end wrap rule-top">
+    <p class="end-text">Есть задача? Напишите.</p>
+    <a class="underline-link" href="/#contact">hello@takefive.dev</a>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding: clamp(80px, 13vh, 160px) 0 clamp(56px, 8vh, 96px);
+  }
+  .statement {
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin-bottom: 32px;
+  }
+  .intro-lead {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--fg-muted);
+    max-width: 600px;
+  }
+  .list {
+    padding-bottom: clamp(64px, 9vh, 120px);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 32px;
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    transition: color 200ms ease;
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .row-title {
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    transition: color 200ms ease;
+  }
+  .row-summary {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 540px;
+  }
+  .row-side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    text-align: right;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover .row-title {
+      color: var(--red);
+    }
+  }
+  .end {
+    padding: 0 0 64px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .end-text {
+    font-size: clamp(24px, 3vw, 40px);
+    letter-spacing: -0.03em;
+  }
+  @media (max-width: 700px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 26px 0;
+    }
+    .row-side {
+      flex-direction: row;
+      gap: 18px;
+      padding-top: 0;
+      text-align: left;
+    }
+  }
+  @media (max-width: 640px) {
+    .intro { padding: 64px 0 48px; }
+    .intro-lead { font-size: 17px; }
+  }
+</style>

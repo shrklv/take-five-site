@@ -1,0 +1,315 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+<Base title="take five!">
+  <section class="intro wrap">
+    <h1 class="statement">Делаем сайты и приложения, в которых всё на своём месте.</h1>
+    <div class="intro-foot">
+      <p class="intro-lead">
+        take five! — небольшая студия веб- и мобильной разработки.
+        Работаем напрямую с заказчиком, от первого эскиза до публикации.
+      </p>
+      <a class="link" href="/work/">Работы</a>
+    </div>
+  </section>
+
+  <section class="section wrap rule-top" id="services">
+    <div class="section-title">Услуги</div>
+    <div class="rows">
+      <div class="row">
+        <div class="row-name">Сайты</div>
+        <p class="row-text">Лендинги, сайты для бизнеса и продукта. Собираем так, чтобы текст, структура и скорость работали на одну задачу.</p>
+      </div>
+      <div class="row">
+        <div class="row-name">Веб-сервисы</div>
+        <p class="row-text">Личные кабинеты, каталоги, внутренние инструменты. Понятные интерфейсы, которые не требуют инструкции.</p>
+      </div>
+      <div class="row">
+        <div class="row-name">Мобильные приложения</div>
+        <p class="row-text">Приложения для iOS и Android: проектируем, разрабатываем и доводим до релиза.</p>
+      </div>
+      <div class="row">
+        <div class="row-name">Поддержка</div>
+        <p class="row-text">Дорабатываем после запуска, следим за обновлениями и помогаем продукту меняться.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap rule-top" id="work">
+    <div class="section-title">Работы</div>
+    <div class="projects">
+      {projects.slice(0, 3).map((project) => (
+        <a class="project" href={`/work/${project.slug}/`}>
+          <div class="project-pic" style={`--accent: ${project.accent};`}>
+            <span class="project-pic-name serif">{project.title}</span>
+          </div>
+          <div class="project-info">
+            <span class="project-name">{project.title}</span>
+            <span class="project-summary muted">{project.summary}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="more-work">
+      <a class="link" href="/work/">Все работы</a>
+    </div>
+  </section>
+
+  <section class="section wrap rule-top about">
+    <div class="section-title">О студии</div>
+    <div class="about-grid">
+      <p class="about-big">
+        Нас немного, поэтому в проекте участвуют те же люди, с которыми вы общаетесь с первого сообщения.
+      </p>
+      <div class="about-small muted">
+        <p>Берёмся за понятные задачи и делаем их до конца. Не набираем отдельную команду на каждый этап и не передаём проект по цепочке.</p>
+        <p>Если нужна помощь на этапе идеи — разберёмся, что вообще стоит делать. Если уже есть ТЗ — соберём и запустим.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap rule-top contact" id="contact">
+    <div class="section-title">Контакт</div>
+    <div class="contact-grid">
+      <p class="contact-big">Напишите, что нужно сделать.</p>
+      <div class="contact-detail">
+        <a class="contact-mail" href="mailto:hello@takefive.dev">hello@takefive.dev</a>
+        <p class="small muted">Отвечаем в течение дня. Можно просто описать задачу в двух предложениях.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding: clamp(88px, 14vh, 180px) 0 clamp(64px, 9vh, 120px);
+  }
+  .statement {
+    font-size: clamp(42px, 7.6vw, 118px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    max-width: 1200px;
+    text-wrap: balance;
+  }
+  .intro-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: clamp(56px, 8vh, 96px);
+  }
+  .intro-lead {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 520px;
+    color: var(--fg-muted);
+  }
+  .link {
+    font-size: 16px;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--line-strong);
+    transition: text-decoration-color 200ms ease, color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: var(--red);
+      color: var(--red);
+    }
+  }
+
+  .section {
+    padding: 0 0 clamp(64px, 9vh, 120px);
+    scroll-margin-top: 24px;
+  }
+  .section-title {
+    font-size: 15px;
+    padding-top: 22px;
+    margin-bottom: 36px;
+    color: var(--fg-muted);
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: start;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .row-name {
+    font-size: clamp(26px, 3.2vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .row-text {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    max-width: 560px;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .project-pic {
+    aspect-ratio: 4 / 5;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    padding: 26px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 200ms ease, transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .project-pic-name {
+    font-size: clamp(44px, 5vw, 78px);
+    position: relative;
+    z-index: 1;
+  }
+  .project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .project-name {
+    font-size: 16px;
+  }
+  .project-summary {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 360px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover .project-pic {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+  }
+  .more-work {
+    margin-top: 32px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .about-big {
+    font-size: clamp(28px, 3.8vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    text-wrap: balance;
+  }
+  .about-small {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 48px;
+    align-items: end;
+  }
+  .contact-big {
+    font-size: clamp(32px, 4.6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-width: 720px;
+    text-wrap: balance;
+  }
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-mail {
+    font-size: clamp(22px, 2.6vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--line-strong);
+    transition: text-decoration-color 200ms ease, color 200ms ease;
+    word-break: break-word;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-mail:hover {
+      color: var(--red);
+      text-decoration-color: var(--red);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .row,
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .projects {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .project-pic {
+      aspect-ratio: 4 / 3;
+      max-height: 420px;
+    }
+  }
+  @media (max-width: 640px) {
+    .intro {
+      padding: 64px 0 56px;
+    }
+    .statement {
+      font-size: clamp(38px, 10.5vw, 64px);
+    }
+    .intro-foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .intro-lead {
+      font-size: 17px;
+    }
+    .section-title {
+      margin-bottom: 24px;
+    }
+    .row {
+      padding: 22px 0;
+      gap: 8px;
+    }
+    .row-name {
+      font-size: 26px;
+    }
+    .row-text {
+      font-size: 16px;
+    }
+  }
+</style>

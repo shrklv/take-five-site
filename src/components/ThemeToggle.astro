@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+---
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" aria-pressed="false">
+  <span class="icon-sun"><Icon name="sun" size={19} /></span>
+  <span class="icon-moon"><Icon name="moon" size={19} /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: var(--fg-muted);
+    transition: color 200ms ease;
+  }
+  .icon-moon { display: none; }
+  :global([data-theme="dark"]) .icon-sun { display: none; }
+  :global([data-theme="dark"]) .icon-moon { display: inline-flex; }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover { color: var(--fg); }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const btns = () => Array.from(document.querySelectorAll('[data-theme-toggle]'));
+    const apply = (t) => {
+      root.dataset.theme = t;
+      localStorage.setItem('theme', t);
+      btns().forEach(b => b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#160b0c' : '#fff9f8');
+    };
+    apply(root.dataset.theme || 'light');
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-theme-toggle]');
+      if (!btn) return;
+      apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  })();
+</script>
