@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Beirut";
+  src: url("/fonts/BeirutDisplay.woff2") format("woff2"),
+       url("/fonts/BeirutDisplay.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #fff9f8;
   --bg-soft: #ffe3e4;
@@ -10,7 +19,7 @@
   --line: rgba(91, 0, 0, 0.14);
   --line-strong: rgba(91, 0, 0, 0.28);
   --paper: #fffdfc;
-  --display: "Cormorant Garamond", Georgia, serif;
+  --display: "Beirut", Georgia, "Times New Roman", serif;
   --sans: "Onest", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
