@@ -1,13 +1,6 @@
 # take five!
 
-Минималистичный сайт студии take five! на Astro + Tailwind CSS v4 (статика, готов к Cloudflare Pages).
-
-## Шрифты
-
-- **Onest** — основной шрифт (заголовки, навигация, текст), кириллица из Google Fonts.
-- **Cormorant Garamond** — акцидентный serif для крупных названий на обложках проектов.
-
-Оба подключены в `src/layouts/Base.astro`, токены — в `src/styles/global.css`.
+сайт студии на astro 
 
 ## Логотип
 
@@ -25,7 +18,7 @@
 - `src/layouts/Base.astro` — общий layout и тема
 - `src/styles/global.css` — токены и базовые стили
 
-## Локально
+## Запуск: Локально
 
 ```bash
 npm install
@@ -33,7 +26,7 @@ npm run dev
 npm run build
 ```
 
-## Cloudflare Pages
+## Деплой: Cloudflare Pages
 
 1. Залейте репозиторий в GitHub/GitLab.
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
@@ -47,4 +40,3 @@ npm run build
 npx wrangler pages deploy dist --project-name take-five-site
 ```
 
-Перед запуском замените контакты (`hello@takefive.dev`, `t.me/takefive`) и проекты в `src/data/projects.ts`.
